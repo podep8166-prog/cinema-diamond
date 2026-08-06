@@ -99,13 +99,13 @@ export default async function MovieDetailsPage({ params, searchParams }: PagePro
       </div>
 
       {/* ── Hero Content (overlaps backdrop) ─────────────────────── */}
-      <section className="relative z-10 -mt-[400px] max-w-[1400px] mx-auto w-full px-6 lg:px-12 pb-12">
-        <div className="flex flex-col md:flex-row gap-10 items-end md:items-start">
+      <section className="relative z-10 -mt-[400px] md:-mt-[400px] max-w-[1400px] mx-auto w-full px-4 sm:px-6 lg:px-12 pb-12">
+        <div className="flex flex-row gap-4 md:gap-10 items-start">
 
           {/* ── Floating Poster ─────────────────────────────────────── */}
           {posterUrl && (
-            <div className="hidden md:flex shrink-0 w-56 lg:w-72 flex-col gap-4 z-20">
-              <div className="rounded-2xl overflow-hidden shadow-[0_40px_80px_rgba(0,0,0,0.9)] border border-white/10 group">
+            <div className="flex shrink-0 w-[32vw] sm:w-[28vw] md:w-56 lg:w-72 flex-col gap-2 md:gap-4 z-20">
+              <div className="rounded-xl md:rounded-2xl overflow-hidden shadow-[0_20px_40px_rgba(0,0,0,0.6)] md:shadow-[0_40px_80px_rgba(0,0,0,0.9)] border border-white/10 group">
                 <div className="relative w-full aspect-[2/3]">
                   <Image
                     src={posterUrl}
@@ -116,78 +116,80 @@ export default async function MovieDetailsPage({ params, searchParams }: PagePro
                   />
                 </div>
               </div>
-              <WatchlistButton movieId={movie.id} title={title} posterPath={movie.poster_path} voteAverage={movie.vote_average} mediaType={isTV ? "tv" : "movie"} />
+              <div className="hidden md:block">
+                <WatchlistButton movieId={movie.id} title={title} posterPath={movie.poster_path} voteAverage={movie.vote_average} mediaType={isTV ? "tv" : "movie"} />
+              </div>
             </div>
           )}
 
           {/* ── Meta Info ──────────────────────────────────────────── */}
-          <div className="flex-1 pt-0 md:pt-32">
+          <div className="flex-1 pt-2 sm:pt-4 md:pt-32 min-w-0">
             {/* Badges row */}
-            <div className="flex flex-wrap items-center gap-2.5 mb-5">
-              <span className={`px-3 py-1 rounded-lg text-[11px] font-black uppercase tracking-wider border
+            <div className="flex flex-wrap items-center gap-1.5 md:gap-2.5 mb-2.5 md:mb-5">
+              <span className={`px-1.5 py-0.5 md:px-3 md:py-1 rounded-md md:rounded-lg text-[9px] md:text-[11px] font-black uppercase tracking-wider border
                 ${isTV ? "bg-blue-500/15 text-blue-400 border-blue-500/30" : "bg-primary/15 text-primary border-primary/30"}`}>
                 {isTV ? "TV Series" : "Movie"}
               </span>
-              <div className="flex flex-wrap items-center gap-1.5 bg-black/50 border border-white/10 px-3 py-1 rounded-lg backdrop-blur-md">
-                <Star className="w-3.5 h-3.5 text-yellow-400 fill-yellow-400" />
-                <span className="text-white font-black text-sm">{rating}</span>
+              <div className="flex flex-wrap items-center gap-1 md:gap-1.5 bg-black/50 border border-white/10 px-1.5 py-0.5 md:px-3 md:py-1 rounded-md md:rounded-lg backdrop-blur-md">
+                <Star className="w-2.5 h-2.5 md:w-3.5 md:h-3.5 text-yellow-400 fill-yellow-400" />
+                <span className="text-white font-black text-[10px] md:text-sm">{rating}</span>
                 {omdbData?.imdbRating && omdbData.imdbRating !== "N/A" && (
                   <>
-                    <span className="text-silver/50 mx-1">|</span>
-                    <span className="text-[#F5C518] font-black text-sm text-[11px] bg-black px-1 rounded">IMDb</span>
-                    <span className="text-white font-bold text-sm ml-0.5">{omdbData.imdbRating}</span>
+                    <span className="text-silver/50 mx-1 text-[10px] md:text-sm">|</span>
+                    <span className="text-[#F5C518] font-black text-[9px] md:text-[11px] bg-black px-1 rounded">IMDb</span>
+                    <span className="text-white font-bold text-[10px] md:text-sm ml-0.5">{omdbData.imdbRating}</span>
                   </>
                 )}
               </div>
-              <span className="text-silver/80 font-bold text-sm bg-white/5 px-3 py-1 rounded-lg border border-white/8">{year}</span>
+              <span className="text-silver/80 font-bold text-[10px] md:text-sm bg-white/5 px-1.5 py-0.5 md:px-3 md:py-1 rounded-md md:rounded-lg border border-white/8">{year}</span>
               {runtime && (
-                <span className="text-silver/80 font-bold text-sm bg-white/5 px-3 py-1 rounded-lg border border-white/8 flex items-center gap-1.5">
-                  <Clock className="w-3.5 h-3.5" />{runtime}
+                <span className="text-silver/80 font-bold text-[10px] md:text-sm bg-white/5 px-1.5 py-0.5 md:px-3 md:py-1 rounded-md md:rounded-lg border border-white/8 flex items-center gap-1 md:gap-1.5">
+                  <Clock className="w-2.5 h-2.5 md:w-3.5 md:h-3.5" />{runtime}
                 </span>
               )}
             </div>
 
             {/* Title */}
-            <h1 className="text-4xl md:text-6xl lg:text-7xl font-black text-white tracking-tighter mb-5 leading-[1.05] drop-shadow-[0_4px_20px_rgba(0,0,0,0.7)]">
+            <h1 className="text-[clamp(18px,5vw,28px)] sm:text-[clamp(24px,5vw,36px)] md:text-6xl lg:text-7xl font-black text-white tracking-tighter mb-2 md:mb-5 leading-[1.1] drop-shadow-[0_4px_10px_rgba(0,0,0,0.7)] break-words">
               {title}
             </h1>
 
             {/* Genres */}
-            <div className="flex flex-wrap gap-2 mb-6">
+            <div className="flex flex-wrap gap-1 md:gap-2 mb-3 md:mb-6">
               {genres.slice(0, 5).map((g: string) => (
-                <span key={g} className="px-3 py-1 rounded-full bg-white/8 border border-white/12 text-silver/90 text-xs font-semibold tracking-wide">
+                <span key={g} className="px-1.5 py-0.5 md:px-3 md:py-1 rounded-full bg-white/8 border border-white/12 text-silver/90 text-[9px] md:text-xs font-semibold tracking-wide">
                   {g}
                 </span>
               ))}
             </div>
 
             {/* Overview */}
-            <p className="text-base text-silver/90 max-w-2xl leading-relaxed mb-8 font-medium">
+            <p className="text-[clamp(11px,3.2vw,14px)] md:text-base text-silver/90 max-w-2xl leading-relaxed mb-4 md:mb-8 font-medium line-clamp-4 md:line-clamp-none">
               {movie.overview || "No overview available for this title."}
             </p>
 
             {/* CTA Buttons */}
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-wrap items-center gap-2 md:gap-3">
               <a
                 href="#player"
-                className="flex items-center gap-2.5 px-8 py-3.5 bg-primary hover:bg-primary-hover text-white font-bold text-[15px] rounded-xl transition-all hover:scale-105 active:scale-95 shadow-[0_0_30px_rgba(139,92,246,0.4)]"
+                className="flex items-center gap-1.5 md:gap-2.5 px-4 py-2 md:px-8 md:py-3.5 bg-primary hover:bg-primary-hover text-white font-bold text-[clamp(11px,3.2vw,15px)] md:text-[15px] rounded-lg md:rounded-xl transition-all hover:scale-105 active:scale-95 shadow-[0_0_20px_rgba(139,92,246,0.4)]"
               >
-                <Play className="w-[18px] h-[18px] fill-white" />
-                {isTV ? "Watch Episodes" : "Watch Now"}
+                <Play className="w-[12px] h-[12px] md:w-[18px] md:h-[18px] fill-white" />
+                {isTV ? "Episodes" : "Watch"}
               </a>
               {trailer && (
                 <a
                   href={`https://youtube.com/watch?v=${trailer.key}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex items-center gap-2 px-6 py-3.5 bg-white/8 hover:bg-white/14 text-white font-bold text-[15px] rounded-xl border border-white/12 transition-all hover:border-white/30 hover:scale-105"
+                  className="flex items-center gap-1.5 md:gap-2 px-4 py-2 md:px-6 md:py-3.5 bg-white/8 hover:bg-white/14 text-white font-bold text-[clamp(11px,3.2vw,15px)] md:text-[15px] rounded-lg md:rounded-xl border border-white/12 transition-all hover:border-white/30 hover:scale-105"
                 >
-                  <Film className="w-[18px] h-[18px]" />
+                  <Film className="w-[12px] h-[12px] md:w-[18px] md:h-[18px]" />
                   Trailer
                 </a>
               )}
-              {/* Mobile-only watchlist */}
-              <div className="md:hidden">
+              {/* Mobile-only watchlist - moved under CTA buttons to save space */}
+              <div className="md:hidden mt-2 w-full">
                 <WatchlistButton movieId={movie.id} title={title} posterPath={movie.poster_path} voteAverage={movie.vote_average} mediaType={isTV ? "tv" : "movie"} />
               </div>
             </div>

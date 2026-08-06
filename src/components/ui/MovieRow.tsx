@@ -113,7 +113,7 @@ const MovieRow = memo(function MovieRow({ title, translationKey, movies, flag, c
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}
           onPointerCancel={handlePointerUp}
-          className="flex gap-2 md:gap-4 overflow-x-auto pb-6 pt-1 no-scrollbar select-none cursor-grab active:cursor-grabbing touch-pan-x"
+          className="flex gap-2 md:gap-4 overflow-x-auto pb-6 pt-1 no-scrollbar select-none cursor-grab active:cursor-grabbing touch-pan-x touch-pan-y"
         >
           {movies.slice(0, 20).map((movie) => (
             /*
