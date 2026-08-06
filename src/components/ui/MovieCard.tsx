@@ -82,14 +82,14 @@ const MovieCard = memo(function MovieCard({ movie, progress }: MovieCardProps) {
         )}
 
         {/* Footer info */}
-        <div className="absolute bottom-0 left-0 right-0 p-3 md:translate-y-2 md:group-hover:translate-y-0 transition-transform duration-300">
-          <h3 className="text-text font-bold text-[13px] leading-tight mb-1.5 line-clamp-1">{title}</h3>
+        <div className="absolute bottom-0 left-0 right-0 p-1.5 md:p-3 md:translate-y-2 md:group-hover:translate-y-0 transition-transform duration-300">
+          <h3 className="text-text font-bold text-[clamp(10px,3.2vw,14px)] md:text-[13px] leading-tight mb-1 md:mb-1.5 line-clamp-1">{title}</h3>
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-1 bg-black/60 px-1.5 py-0.5 rounded">
-              <Star className="w-2.5 h-2.5 text-yellow-400 fill-yellow-400" />
-              <span className="text-text text-[10px] font-bold">{rating ?? "NR"}</span>
+            <div className="flex items-center gap-1 bg-black/60 px-1 md:px-1.5 py-0.5 rounded">
+              <Star className="w-2 h-2 md:w-2.5 md:h-2.5 text-yellow-400 fill-yellow-400" />
+              <span className="text-text text-[clamp(9px,2.5vw,11px)] md:text-[10px] font-bold">{rating ?? "NR"}</span>
             </div>
-            {year && <span className="text-silver/70 text-[10px] font-bold">{year}</span>}
+            {year && <span className="text-silver/70 text-[clamp(9px,2.5vw,11px)] md:text-[10px] font-bold">{year}</span>}
           </div>
         </div>
       </div>

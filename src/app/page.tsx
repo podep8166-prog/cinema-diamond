@@ -61,7 +61,14 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ t
     isFiltered  ? fetchFiltered(type as any, genre, region, 1) : Promise.resolve([]),
   ]);
 
-  const heroPool = [...trendingMovies.slice(0, 4), ...popularTV.slice(0, 2)];
+  // Load hero movies intelligently and dynamically
+  const { getDynamicHeroMovies } = await import('@/lib/heroService');
+  let heroPool = await getDynamicHeroMovies();
+  
+  // Ultimate safety fallback in case the cache returns empty
+  if (!heroPool || heroPool.length === 0) {
+    heroPool = [...trendingMovies.slice(0, 3), ...popularTV.slice(0, 2)];
+  }
 
   return (
     <main className="min-h-screen bg-background flex flex-col overflow-x-hidden">

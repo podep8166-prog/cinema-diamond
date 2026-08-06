@@ -38,7 +38,7 @@ export default function WatchlistButton({
   // Subscribe to Firestore watchlist status in real-time
   useEffect(() => {
     if (!user) {
-      setInWatchlist(false);
+      queueMicrotask(() => setInWatchlist(false));
       return;
     }
     const docRef = doc(db, "users", user.uid, "watchlist", String(movieId));

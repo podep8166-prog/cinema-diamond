@@ -36,7 +36,7 @@ export default memo(function HeroSlider({ movies }: HeroSliderProps) {
   const rating = movie.vote_average?.toFixed(1);
 
   return (
-    <section className="relative w-full h-[82vh] min-h-[560px] overflow-hidden bg-background shrink-0">
+    <section className="relative w-full h-[65vh] md:h-[82vh] min-h-[450px] md:min-h-[560px] overflow-hidden bg-background shrink-0">
       {/* Backdrop — CSS transition instead of framer-motion to avoid layout paint */}
       {bgImage && (
         <div
@@ -49,53 +49,53 @@ export default memo(function HeroSlider({ movies }: HeroSliderProps) {
       {/* Layered overlays */}
       <div className="absolute inset-0 bg-black/30" />
       <div className="absolute inset-0 bg-gradient-to-r from-background via-background/65 to-transparent" />
-      <div className="absolute inset-x-0 bottom-0 h-64 bg-gradient-to-t from-background to-transparent" />
+      <div className="absolute inset-x-0 bottom-0 h-40 md:h-64 bg-gradient-to-t from-background to-transparent" />
 
       {/* Content */}
-      <div className="relative z-10 max-w-[1400px] mx-auto px-6 lg:px-10 h-full flex items-center">
-        <div className="max-w-2xl pt-20">
+      <div className="relative z-10 max-w-[1400px] mx-auto px-4 md:px-6 lg:px-10 h-full flex items-center">
+        <div className="max-w-2xl pt-10 md:pt-20">
           {/* Badges */}
-          <div className="flex flex-wrap items-center gap-3 mb-5">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-black/50 backdrop-blur-sm border border-white/10">
-              <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-              <span className="text-white text-[11px] font-bold tracking-widest uppercase">{t("trendingNow")}</span>
+          <div className="flex flex-wrap items-center gap-1.5 md:gap-3 mb-3 md:mb-5">
+            <div className="inline-flex items-center gap-1.5 px-2 md:px-3 py-1 md:py-1.5 rounded-lg bg-black/50 backdrop-blur-sm border border-white/10">
+              <span className="w-1.5 h-1.5 md:w-2 md:h-2 rounded-full bg-primary animate-pulse" />
+              <span className="text-white text-[10px] md:text-[11px] font-bold tracking-widest uppercase">{t("trendingNow")}</span>
             </div>
-            {year && <span className="text-silver/80 font-bold text-sm">{year}</span>}
+            {year && <span className="text-silver/80 font-bold text-xs md:text-sm">{year}</span>}
             {rating && (
-              <div className="flex items-center gap-1.5 bg-black/40 px-2 py-1 rounded-md border border-white/10">
-                <Star className="w-3.5 h-3.5 text-yellow-500 fill-yellow-500" />
-                <span className="text-white font-bold text-sm">{rating}</span>
+              <div className="flex items-center gap-1 md:gap-1.5 bg-black/40 px-1.5 md:px-2 py-0.5 md:py-1 rounded-md border border-white/10">
+                <Star className="w-3 h-3 md:w-3.5 md:h-3.5 text-yellow-500 fill-yellow-500" />
+                <span className="text-white font-bold text-xs md:text-sm">{rating}</span>
               </div>
             )}
-            <span className="px-2 py-0.5 border border-white/20 rounded text-[10px] font-bold text-silver uppercase">{isTV ? t("series") : t("movie")}</span>
+            <span className="px-1.5 md:px-2 py-0.5 border border-white/20 rounded text-[9px] md:text-[10px] font-bold text-silver uppercase">{isTV ? t("series") : t("movie")}</span>
           </div>
 
           {/* Title */}
-          <h1 className="text-5xl md:text-7xl font-black text-white tracking-tighter mb-5 leading-tight"
+          <h1 className="text-[clamp(1.75rem,6vw,3rem)] md:text-7xl font-black text-white tracking-tighter mb-3 md:mb-5 leading-tight"
               style={{ textShadow: "0 4px 20px rgba(0,0,0,0.8)" }}>
             {title}
           </h1>
 
           {/* Overview */}
           {movie.overview && (
-            <p className="text-base md:text-lg text-silver/90 mb-8 leading-relaxed line-clamp-3 max-w-xl font-medium">
+            <p className="text-[clamp(12px,3.5vw,14px)] sm:text-base md:text-lg text-silver/90 mb-5 md:mb-8 leading-relaxed line-clamp-3 max-w-[90%] md:max-w-xl font-medium">
               {movie.overview}
             </p>
           )}
 
           {/* CTA */}
-          <div className="flex flex-wrap items-center gap-4">
+          <div className="flex flex-wrap items-center gap-2.5 md:gap-4">
             <Link
               href={`/movie/${movie.id}?type=${isTV ? "tv" : "movie"}`}
-              className="flex items-center gap-2 px-8 py-3.5 bg-primary hover:bg-primary-hover text-white font-bold text-[15px] rounded-xl transition-colors"
+              className="flex items-center gap-1.5 md:gap-2 px-4 md:px-8 py-2 md:py-3.5 bg-primary hover:bg-primary-hover text-white font-bold text-[12px] md:text-[15px] rounded-xl transition-colors"
               style={{ boxShadow: "0 8px 25px rgba(139,92,246,0.4)" }}
             >
-              <Play className="w-[18px] h-[18px] fill-white" />
+              <Play className="w-[14px] h-[14px] md:w-[18px] md:h-[18px] fill-white" />
               {t("watchNow")}
             </Link>
             <Link
               href={`/movie/${movie.id}?type=${isTV ? "tv" : "movie"}`}
-              className="flex items-center gap-2 px-8 py-3.5 bg-white/10 hover:bg-white/15 text-white font-bold text-[15px] rounded-xl backdrop-blur-sm transition-colors border border-white/15"
+              className="flex items-center gap-1.5 md:gap-2 px-4 md:px-8 py-2 md:py-3.5 bg-white/10 hover:bg-white/15 text-white font-bold text-[12px] md:text-[15px] rounded-xl backdrop-blur-sm transition-colors border border-white/15"
             >
               {t("moreInfo")}
             </Link>

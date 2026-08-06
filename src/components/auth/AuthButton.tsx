@@ -5,6 +5,8 @@ import { auth, db } from "@/lib/firebase";
 import {
   GoogleAuthProvider,
   signInWithPopup,
+  signInWithRedirect,
+  getRedirectResult,
   signOut,
   onAuthStateChanged,
   User,
@@ -51,6 +53,15 @@ export default function AuthButton() {
   const { t } = useLanguage();
 
   useEffect(() => {
+    // Handle redirect result if user returning from signInWithRedirect
+    getRedirectResult(auth).then(async (result) => {
+      if (result && result.user) {
+        await syncUserProfile(result.user);
+      }
+    }).catch(error => {
+      console.error("Redirect auth error:", error);
+    });
+
     const unsub = onAuthStateChanged(auth, async (currentUser) => {
       setUser(currentUser);
       setLoading(false);
@@ -78,10 +89,13 @@ export default function AuthButton() {
     try {
       await signInWithPopup(auth, provider);
     } catch (error: any) {
-      // Silently ignore user-cancelled popup — no console spam, no UI crash
       const ignoredCodes = ["auth/popup-closed-by-user", "auth/cancelled-popup-request", "auth/user-cancelled"];
       if (!ignoredCodes.includes(error?.code)) {
-        console.error("Sign-in error:", error?.code, error?.message);
+        console.warn(`Sign-in popup failed (${error?.code}), falling back to redirect...`);
+        // Fallback to redirect on unauthorized domains (Vercel) or popup blockers
+        signInWithRedirect(auth, provider).catch(e => {
+            console.error("Redirect fallback failed:", e);
+        });
       }
     }
   }, []);

@@ -27,8 +27,6 @@ const MovieRow = memo(function MovieRow({ title, translationKey, movies, flag, c
   // Use the translation key when provided, otherwise fall back to raw title
   const displayTitle = translationKey ? (t(translationKey) || title) : title;
 
-  if (!movies || movies.length === 0) return null;
-
   const scrollBy = useCallback((dir: "left" | "right") => {
     scrollRef.current?.scrollBy({ left: dir === "right" ? 600 : -600, behavior: "smooth" });
   }, []);
@@ -64,13 +62,15 @@ const MovieRow = memo(function MovieRow({ title, translationKey, movies, flag, c
 
   const viewAllHref = categorySlug ? `/browse/${categorySlug}` : null;
 
+  if (!movies || movies.length === 0) return null;
+
   return (
-    <section className="w-full mb-10 relative group/section">
+    <section className="w-full mb-6 md:mb-10 relative group/section">
       {/* Header */}
-      <div className="flex items-center justify-between mb-5 px-1">
-        <h2 className="text-[20px] md:text-[22px] font-bold text-text flex items-center gap-3 tracking-tight">
-          <span className="w-1.5 h-6 bg-primary rounded-full" style={{ boxShadow: "0 0 12px rgba(139,92,246,0.6)" }} />
-          {flag && <span className="text-2xl">{flag}</span>}
+      <div className="flex items-center justify-between mb-2 md:mb-5 px-1">
+        <h2 className="text-[clamp(15px,4vw,17px)] md:text-[22px] font-bold text-text flex items-center gap-2 md:gap-3 tracking-tight">
+          <span className="w-1.5 h-5 md:h-6 bg-primary rounded-full" style={{ boxShadow: "0 0 12px rgba(139,92,246,0.6)" }} />
+          {flag && <span className="text-xl md:text-2xl">{flag}</span>}
           {displayTitle}
         </h2>
         <div className="flex items-center gap-2">
@@ -113,7 +113,7 @@ const MovieRow = memo(function MovieRow({ title, translationKey, movies, flag, c
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}
           onPointerCancel={handlePointerUp}
-          className="flex gap-4 overflow-x-auto pb-6 pt-1 no-scrollbar select-none cursor-grab active:cursor-grabbing touch-pan-x"
+          className="flex gap-2 md:gap-4 overflow-x-auto pb-6 pt-1 no-scrollbar select-none cursor-grab active:cursor-grabbing touch-pan-x"
         >
           {movies.slice(0, 20).map((movie) => (
             /*
@@ -124,7 +124,7 @@ const MovieRow = memo(function MovieRow({ title, translationKey, movies, flag, c
              */
             <div
               key={movie.id}
-              className="shrink-0 w-[150px] sm:w-[165px] md:w-[180px]"
+              className="shrink-0 w-[28vw] sm:w-[24vw] md:w-[165px] lg:w-[180px]"
               // If a genuine mouse drag occurred, block the ensuing click natively.
               // For touch, hasDragged will be false, so it never blocks.
               onClickCapture={(e) => { 
